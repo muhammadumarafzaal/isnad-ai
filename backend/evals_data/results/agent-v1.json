@@ -1,0 +1,23 @@
+{
+ "answer_relevance": 1.0,
+ "behavior_correct": 1.0,
+ "fabricated_citation": 0.0,
+ "faithfulness": 0.9969,
+ "grade_attribution": 0.9662,
+ "hadith_recall": 0.7656,
+ "language_match": 1.0,
+ "pipeline_ms": 10533.3,
+ "answer_relevance_n": 63,
+ "behavior_correct_n": 89,
+ "fabricated_citation_n": 90,
+ "faithfulness_n": 64,
+ "grade_attribution_n": 63,
+ "hadith_recall_n": 64,
+ "language_match_n": 41,
+ "pipeline_ms_p50": 10811.0,
+ "pipeline_ms_p95": 15916.0,
+ "n": 90,
+ "n_errors_excluded": 26,
+ "experiment": "agent-v1-ce7be01d",
+ "note": "Errored runs (Groq free-tier daily token limit) are excluded from all means."
+}
