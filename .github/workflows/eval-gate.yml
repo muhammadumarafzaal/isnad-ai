@@ -1,0 +1,28 @@
+name: eval-gate
+# Retrieval regression gate against the deployed Qdrant index (needs repo secrets).
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["backend/src/isnad/rag/**", "backend/src/isnad/index/**", "backend/evals_data/**"]
+jobs:
+  retrieval:
+    if: ${{ vars.EVAL_GATE_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      QDRANT_URL: ${{ secrets.QDRANT_URL }}
+      QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bge-m3
+      - run: uv sync --frozen
+      - run: uv run python -m isnad.evals.retrieval_eval run --modes hybrid_w dense --limit 60 --gate
