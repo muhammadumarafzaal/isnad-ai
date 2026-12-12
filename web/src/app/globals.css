@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --night: #04110c;
+  --night-2: #071b14;
+  --panel: rgba(12, 38, 29, 0.55);
+  --line: rgba(212, 175, 55, 0.16);
+  --gold: #d9b45a;
+  --gold-soft: #f0d99a;
+  --ivory: #f4efe2;
+  --muted: #9db2a6;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ivory: var(--ivory);
+  --color-muted: var(--muted);
+  --color-sahih: #34d399;
+  --color-hasan: #5eead4;
+  --color-daif: #fbbf24;
+  --color-very-daif: #fb923c;
+  --color-mawdu: #fb7185;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+  --font-arabic: var(--font-amiri);
+  --font-urdu: var(--font-nastaliq);
+}
+
+html { color-scheme: dark; }
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(217, 180, 90, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(52, 211, 153, 0.06), transparent 60%),
+    var(--night);
+  color: var(--ivory);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(120deg, #f6e7b8 0%, #d9b45a 45%, #a67c2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.arabic { font-family: var(--font-amiri), serif; direction: rtl; line-height: 2.1; font-size: 1.35rem; }
+.urdu { font-family: var(--font-nastaliq), serif; direction: rtl; line-height: 2.5; font-size: 1.1rem; }
+
+/* subtle 8-fold geometric texture for panels */
+.girih-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d9b45a' stroke-opacity='0.06'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+::selection { background: rgba(217, 180, 90, 0.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
